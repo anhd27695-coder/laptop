@@ -1,0 +1,283 @@
+@extends('layouts.app')
+
+@section('title', 'Thanh toán - NextTech')
+
+@section('content')
+
+<div class="bg-gray-50 min-h-screen">
+    <div class="section-container py-8">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- Page Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Thanh toán</h1>
+                <p class="text-gray-600">Vui lòng kiểm tra thông tin và hoàn tất đơn hàng</p>
+            </div>
+
+            <form action="{{ route('order.place') }}" method="POST">
+                @csrf
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Checkout Form -->
+                    <div class="lg:col-span-2 space-y-6">
+                        
+                        <!-- Customer Information -->
+                        <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                            <h2 class="text-xl font-bold text-gray-900 mb-6">Thông tin người nhận</h2>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Họ và tên *</label>
+                                    <input type="text" 
+                                           name="customer_name" 
+                                           value="{{ old('customer_name', auth()->user()->name) }}" 
+                                           class="input-field @error('customer_name') border-red-500 @enderror"
+                                           required>
+                                    @error('customer_name')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                                        <input type="email" 
+                                               name="customer_email" 
+                                               value="{{ old('customer_email', auth()->user()->email) }}" 
+                                               class="input-field @error('customer_email') border-red-500 @enderror"
+                                               required>
+                                        @error('customer_email')
+                                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Số điện thoại *</label>
+                                        <input type="text" 
+                                               name="customer_phone" 
+                                               value="{{ old('customer_phone', auth()->user()->phone) }}" 
+                                               class="input-field @error('customer_phone') border-red-500 @enderror"
+                                               required>
+                                        @error('customer_phone')
+                                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Địa chỉ giao hàng *</label>
+                                    <textarea name="shipping_address" 
+                                              rows="3" 
+                                              class="input-field @error('shipping_address') border-red-500 @enderror"
+                                              required>{{ old('shipping_address', auth()->user()->address) }}</textarea>
+                                    @error('shipping_address')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Thành phố *</label>
+                                    <input type="text" 
+                                           name="shipping_city" 
+                                           value="{{ old('shipping_city', auth()->user()->city) }}" 
+                                           class="input-field @error('shipping_city') border-red-500 @enderror"
+                                           required>
+                                    @error('shipping_city')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                            <h2 class="text-xl font-bold text-gray-900 mb-6">Phương thức thanh toán</h2>
+                            
+                            <div class="space-y-3">
+                                <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-blue-500 transition-colors">
+                                    <input type="radio" 
+                                           name="payment_method" 
+                                           value="cod" 
+                                           {{ old('payment_method', 'cod') == 'cod' ? 'checked' : '' }}
+                                           class="text-blue-600 focus:ring-blue-500"
+                                           onchange="hideMoMoOptions()">
+                                    <div class="ml-3">
+                                        <p class="font-medium text-gray-900">Thanh toán khi nhận hàng (COD)</p>
+                                        <p class="text-sm text-gray-500">Thanh toán bằng tiền mặt khi nhận hàng</p>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-blue-500 transition-colors">
+                                    <input type="radio" 
+                                           name="payment_method" 
+                                           value="bank_transfer" 
+                                           {{ old('payment_method') == 'bank_transfer' ? 'checked' : '' }}
+                                           class="text-blue-600 focus:ring-blue-500"
+                                           onchange="hideMoMoOptions()">
+                                    <div class="ml-3">
+                                        <p class="font-medium text-gray-900">Chuyển khoản ngân hàng</p>
+                                        <p class="text-sm text-gray-500">Chuyển khoản qua tài khoản ngân hàng</p>
+                                    </div>
+                                </label>
+
+                                <div>
+                                    <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-blue-500 transition-colors">
+                                        <input type="radio" 
+                                               name="payment_method" 
+                                               value="momo" 
+                                               {{ old('payment_method') == 'momo' ? 'checked' : '' }}
+                                               class="text-blue-600 focus:ring-blue-500"
+                                               onchange="showMoMoOptions()">
+                                        <div class="ml-3">
+                                            <p class="font-medium text-gray-900">Ví MoMo</p>
+                                            <p class="text-sm text-gray-500">Thanh toán qua ví điện tử MoMo</p>
+                                        </div>
+                                    </label>
+
+                                    {{-- MoMo Payment Type Options --}}
+                                    <div id="momoOptions" class="hidden mt-3 ml-4 pl-4 border-l-2 border-pink-200 space-y-2">
+                                        <p class="text-sm font-medium text-gray-700 mb-3">Chọn phương thức thanh toán MoMo:</p>
+                                        
+                                        <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-pink-50 hover:border-pink-300 transition-all">
+                                            <input type="radio" 
+                                                   name="momo_type" 
+                                                   value="qr" 
+                                                   checked
+                                                   class="text-pink-600 focus:ring-pink-500">
+                                            <div class="ml-3 flex items-center gap-2">
+                                                <svg class="w-5 h-5 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                                </svg>
+                                                <span class="text-sm font-medium text-gray-900">Quét mã QR</span>
+                                            </div>
+                                        </label>
+
+                                        <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-blue-50 hover:border-blue-300 transition-all">
+                                            <input type="radio" 
+                                                   name="momo_type" 
+                                                   value="atm"
+                                                   class="text-blue-600 focus:ring-blue-500">
+                                            <div class="ml-3 flex items-center gap-2">
+                                                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                                                </svg>
+                                                <span class="text-sm font-medium text-gray-900">Thẻ ATM nội địa</span>
+                                            </div>
+                                        </label>
+
+                                        <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-purple-50 hover:border-purple-300 transition-all">
+                                            <input type="radio" 
+                                                   name="momo_type" 
+                                                   value="credit"
+                                                   class="text-purple-600 focus:ring-purple-500">
+                                            <div class="ml-3 flex items-center gap-2">
+                                                <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                                </svg>
+                                                <span class="text-sm font-medium text-gray-900">Thẻ quốc tế (Visa, Mastercard)</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            @error('payment_method')
+                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <!-- Order Notes -->
+                        <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                            <h2 class="text-xl font-bold text-gray-900 mb-6">Ghi chú đơn hàng</h2>
+                            <textarea name="notes" 
+                                      rows="4" 
+                                      class="input-field"
+                                      placeholder="Ghi chú về đơn hàng, ví dụ: thời gian hay chỉ dẫn địa điểm giao hàng chi tiết hơn...">{{ old('notes') }}</textarea>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 sticky top-6">
+                            <h2 class="text-lg font-bold text-gray-900 mb-6">Đơn hàng của bạn</h2>
+                            
+                            <!-- Products -->
+                            <div class="space-y-4 mb-6 max-h-64 overflow-y-auto">
+                                @foreach($cartItems as $item)
+                                    <div class="flex gap-3">
+                                        @if($item->product->main_image)
+                                            <img src="{{ asset('storage/' . $item->product->main_image) }}" 
+                                                 alt="{{ $item->product->name }}" 
+                                                 class="w-16 h-16 object-cover rounded-lg">
+                                        @else
+                                            <div class="w-16 h-16 bg-gray-100 rounded-lg"></div>
+                                        @endif
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-sm font-medium text-gray-900 line-clamp-2">{{ $item->product->name }}</p>
+                                            <p class="text-sm text-gray-500">SL: {{ $item->quantity }}</p>
+                                            <p class="text-sm font-semibold text-blue-600">{{ number_format($item->quantity * $item->product->price, 0, ',', '.') }}₫</p>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <!-- Totals -->
+                            <div class="space-y-3 pt-4 border-t border-gray-200">
+                                <div class="flex justify-between text-gray-600">
+                                    <span>Tạm tính</span>
+                                    <span class="font-semibold">{{ number_format($subtotal, 0, ',', '.') }}₫</span>
+                                </div>
+                                <div class="flex justify-between text-gray-600">
+                                    <span>Phí vận chuyển</span>
+                                    <span class="font-semibold">
+                                        @if($shipping > 0)
+                                            {{ number_format($shipping, 0, ',', '.') }}₫
+                                        @else
+                                            <span class="text-green-600">Miễn phí</span>
+                                        @endif
+                                    </span>
+                                </div>
+                                <div class="flex justify-between items-center pt-3 border-t border-gray-200">
+                                    <span class="text-lg font-bold text-gray-900">Tổng cộng</span>
+                                    <span class="text-2xl font-bold text-blue-600">{{ number_format($total, 0, ',', '.') }}₫</span>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full btn-primary mt-6">
+                                Đặt hàng
+                            </button>
+                            
+                            <a href="{{ route('cart.index') }}" class="block w-full text-center btn-secondary mt-3">
+                                Quay lại giỏ hàng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@endsection
+
+@push('scripts')
+<script>
+function showMoMoOptions() {
+    document.getElementById('momoOptions').classList.remove('hidden');
+}
+
+function hideMoMoOptions() {
+    document.getElementById('momoOptions').classList.add('hidden');
+}
+
+// Show MoMo options if MoMo is already selected (on page load with old input)
+document.addEventListener('DOMContentLoaded', function() {
+    const momoRadio = document.querySelector('input[name="payment_method"][value="momo"]');
+    if (momoRadio && momoRadio.checked) {
+        showMoMoOptions();
+    }
+});
+</script>
+@endpush

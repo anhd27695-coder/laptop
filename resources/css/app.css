@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    @font-face {
+        font-family: 'SF Pro Display';
+        font-weight: 100 900;
+        font-display: swap;
+        src: local('SF Pro Display');
+    }
+
+    body {
+        @apply text-gray-900 antialiased;
+    }
+}
+
+@layer components {
+
+    /* ============================================
+       BUTTONS - Modern E-commerce Style
+       ============================================ */
+    .btn-primary {
+        @apply bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 ease-in-out transform hover:scale-105 hover:shadow-lg;
+    }
+
+    .btn-secondary {
+        @apply bg-white border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold px-6 py-3 rounded-lg transition-all duration-300;
+    }
+
+    .btn-accent {
+        @apply bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg;
+    }
+
+    /* ============================================
+       CARDS - Product & Content Cards
+       ============================================ */
+    .card {
+        @apply bg-white rounded-xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100;
+    }
+
+    .product-card {
+        @apply card overflow-hidden cursor-pointer relative;
+    }
+
+    .product-card-image {
+        @apply w-full h-full object-contain group-hover:scale-110 transition-transform duration-500;
+    }
+
+    /* ============================================
+       BADGES - Status & Discount Badges
+       ============================================ */
+    .badge-new {
+        @apply bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-bold px-3 py-1 rounded-md shadow-md;
+    }
+
+    .badge-hot {
+        @apply bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-md shadow-md animate-pulse;
+    }
+
+    .badge-discount {
+        @apply bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-md;
+    }
+
+    .badge-stock {
+        @apply inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full;
+    }
+
+    /* ============================================
+       INPUTS - Form Elements
+       ============================================ */
+    .input-field {
+        @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-white;
+    }
+
+    .search-input {
+        @apply w-full pl-11 pr-4 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all dark:bg-slate-800/90 dark:border-slate-600 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-800;
+    }
+
+    /* ============================================
+       LAYOUT - Containers & Sections
+       ============================================ */
+    .section-container {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12;
+    }
+
+    .section-header {
+        @apply text-center mb-10;
+    }
+
+    .section-title {
+        @apply text-3xl md:text-4xl font-bold text-gray-900 mb-3;
+    }
+
+    .section-subtitle {
+        @apply text-base md:text-lg text-gray-600;
+    }
+
+    /* ============================================
+       NAVIGATION - Navbar & Menus
+       ============================================ */
+    .glass-effect {
+        @apply bg-white/95 backdrop-blur-md border-b border-gray-200/50 dark:bg-slate-950/70 dark:border-slate-800;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        /* Tránh lỗi đè/ghost khi chuyển tab trình duyệt: ép layer riêng để repaint đúng */
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+
+    .nav-link {
+        @apply text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors duration-200 relative dark:text-slate-200 dark:hover:text-slate-100;
+    }
+
+    .nav-link::after {
+        content: '';
+        @apply absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300;
+    }
+
+    .nav-link:hover::after {
+        @apply w-full;
+    }
+
+    /* ============================================
+       PRICE DISPLAY - E-commerce Pricing
+       ============================================ */
+    .price-current {
+        @apply text-xl md:text-2xl font-bold text-red-600;
+    }
+
+    .price-original {
+        @apply text-sm md:text-base text-gray-400 line-through;
+    }
+
+    .price-save {
+        @apply text-xs md:text-sm text-green-600 font-semibold;
+    }
+
+    /* ============================================
+       CATEGORY CARDS - Homepage Categories
+       ============================================ */
+    .category-card {
+        @apply card p-6 text-center hover:shadow-xl hover:border-blue-200 transition-all duration-300 cursor-pointer;
+    }
+
+    .category-icon {
+        @apply w-16 h-16 mx-auto mb-4 object-contain group-hover:scale-110 transition-transform duration-300;
+    }
+
+    /* ============================================
+       HERO & BANNERS
+       ============================================ */
+    .hero-gradient {
+        @apply bg-gradient-to-br from-blue-50 via-white to-blue-50;
+    }
+
+    .banner-overlay {
+        @apply absolute inset-0 bg-gradient-to-r from-black/60 to-transparent;
+    }
+
+    /* ============================================
+       ADMIN PANEL STYLES
+       ============================================ */
+    .sidebar-link {
+        @apply flex items-center px-6 py-3.5 mx-3 mb-1.5 text-[15px] font-medium text-gray-600 rounded-xl transition-all duration-200 hover:bg-blue-50 hover:text-blue-700 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-slate-100;
+    }
+
+    .sidebar-link.active {
+        @apply bg-blue-50 text-blue-700 font-bold shadow-sm ring-1 ring-blue-100/50 dark:bg-slate-800/70 dark:text-slate-100 dark:ring-slate-700/60;
+    }
+
+    .sidebar-link svg {
+        @apply w-[22px] h-[22px] mr-3.5 text-gray-400 group-hover:text-blue-600 transition-colors flex-shrink-0 dark:text-slate-400 dark:group-hover:text-slate-200 !important;
+    }
+
+    .sidebar-link.active svg {
+        @apply text-blue-600 dark:text-slate-100;
+    }
+
+    .nav-glass {
+        @apply bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 border border-gray-200/80 dark:bg-slate-900/70 dark:supports-[backdrop-filter]:bg-slate-900/60 dark:border-slate-800;
+        box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+
+    .icon-btn {
+        @apply relative p-2.5 rounded-xl border border-gray-200/70 text-gray-500 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50/70 transition-all duration-200 shadow-sm dark:border-slate-700/70 dark:text-slate-300 dark:hover:text-slate-100 dark:hover:border-slate-600 dark:hover:bg-slate-800/70;
+    }
+
+    .icon-btn .dot {
+        @apply absolute top-2 right-2 w-2 h-2 rounded-full;
+    }
+
+    .pill-input {
+        @apply w-72 pl-12 pr-4 py-2 text-sm bg-white border border-gray-200/80 rounded-full shadow-inner focus:ring-2 focus:ring-blue-500/60 focus:border-transparent placeholder:text-gray-400 transition-all;
+    }
+
+    /* ============================================
+       SPECIAL EFFECTS
+       ============================================ */
+    .shimmer {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+        0% {
+            background-position: 200% 0;
+        }
+
+        100% {
+            background-position: -200% 0;
+        }
+    }
+
+    .tech-gradient {
+        @apply bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800;
+    }
+
+    .hot-deal-bg {
+        @apply bg-gradient-to-r from-red-50 to-orange-50 border-2 border-red-200;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
